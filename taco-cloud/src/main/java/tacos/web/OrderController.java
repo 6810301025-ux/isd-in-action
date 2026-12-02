@@ -61,8 +61,10 @@ public String processOrder(@Valid @NonNull TacoOrder order, Errors errors,
   }
   order.setUser(user);
   orderRepo.save(order);
-  log.info("Order submitted: {}", order);
+
+  log.debug("Order submitted: {}", order);
   sessionStatus.setComplete();
+  
   return "redirect:/";
 
     }}
