@@ -10,7 +10,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>tacos</groupId>
+    <groupId>sia</groupId>
     <artifactId>taco-cloud-parent</artifactId>
     <version>0.0.7-SNAPSHOT</version>
     <packaging>pom</packaging>
@@ -37,42 +37,42 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-data</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-security</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-web</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-api</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-restclient</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud-ui</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>tacos</groupId>
+                <groupId>sia</groupId>
                 <artifactId>tacocloud</artifactId>
                 <version>${project.version}</version>
             </dependency>
