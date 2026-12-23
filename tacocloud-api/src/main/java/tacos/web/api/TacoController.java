@@ -18,7 +18,7 @@ import tacos.Taco;
 import tacos.data.TacoRepository;
 
 @RestController
-@RequestMapping(path="/api/tacos",                      // <1>
+@RequestMapping(path="/api",                      // <1>
                 produces="application/json")
 @CrossOrigin(origins="http://tacocloud:8080")        // <2>
 public class TacoController {
@@ -28,20 +28,20 @@ public class TacoController {
     this.tacoRepo = tacoRepo;
   }
 
-  @GetMapping(params="recent")
+  @GetMapping(path="/tacos",params="recent")
   public Iterable<Taco> recentTacos() {                 //<3>
     PageRequest page = PageRequest.of(
             0, 12, Sort.by("createdAt").descending());
     return tacoRepo.findAll(page).getContent();
   }
 
-  @PostMapping(consumes="application/json")
+  @PostMapping(path="/tacos",consumes="application/json")
   @ResponseStatus(HttpStatus.CREATED)
   public Taco postTaco(@RequestBody Taco taco) {
     return tacoRepo.save(taco);
   }
 
-  @GetMapping("/{id}")
+  @GetMapping("/tacos/{id}")
   public Optional<Taco> tacoById(@PathVariable("id") Long id) {
     return tacoRepo.findById(id);
   }
@@ -56,5 +56,14 @@ public class TacoController {
     return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
   }
   */
-
+  @PostMapping(path="/mytaco", consumes="application/json")
+  @ResponseStatus(HttpStatus.CREATED)
+  public Taco addMyTaco(@RequestBody Taco taco) {
+    return tacoRepo.save(taco);
+  }
+    @org.springframework.web.bind.annotation.DeleteMapping("/tacos/{id}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deleteTaco(@PathVariable("id") Long id) {
+    tacoRepo.deleteById(id);
+  }
 }
